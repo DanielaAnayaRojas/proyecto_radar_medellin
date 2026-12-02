@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar Medellín · Oportunidades activas de hoy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFBFE;
+    --selva: #0E5B3A;
+    --selva-container: #B7F0CE;
+    --selva-on-container: #00210F;
+    --magenta: #C31C6B;
+    --magenta-container: #FFD8E6;
+    --magenta-on-container: #3E001C;
+    --surface-container: #F6F3F8;
+    --outline: #E4E0E8;
+    --ink: #1C1B1F;
+    --ink-soft: #49454E;
+    --ink-mute: #79747E;
+    --clima-container: #D6E9FF;
+    --clima-on-container: #06264A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Roboto', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+  }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--selva) 0%, #12794E 55%, var(--magenta) 130%);
+    border-radius: 0 0 32px 32px;
+    padding: 28px 24px 32px;
+    color: #FFFFFF;
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.14);
+  }
+  .hero::before {
+    width: 180px;
+    height: 180px;
+    top: -70px;
+    right: -60px;
+  }
+  .hero::after {
+    width: 140px;
+    height: 140px;
+    bottom: -60px;
+    left: -40px;
+    background: rgba(255,255,255,0.10);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .chip-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-weight: 700;
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+  .hero .fecha {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    opacity: 0.92;
+    text-transform: capitalize;
+  }
+  main { padding: 28px 20px 0; }
+  .categoria { margin-bottom: 32px; }
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .cat-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+  }
+  .cat-icon.botanica { background: var(--selva-container); }
+  .cat-icon.clima { background: var(--clima-container); }
+  .cat-icon.ia { background: var(--magenta-container); }
+  .cat-title {
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.2px;
+    color: var(--ink);
+  }
+  .cat-count {
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--ink-mute);
+    margin-left: 4px;
+  }
+  .vacio {
+    font-style: italic;
+    color: var(--ink-mute);
+    font-size: 14px;
+    padding: 4px 2px 0;
+  }
+  .card {
+    background: var(--surface-container);
+    border-radius: 28px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.1px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .price-chip {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .price-chip.gratis {
+    background: var(--selva-container);
+    color: var(--selva-on-container);
+  }
+  .price-chip.pago {
+    background: var(--magenta-container);
+    color: var(--magenta-on-container);
+  }
+  .card-resumen {
+    font-weight: 400;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin: 0 0 14px;
+  }
+  .meta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-bottom: 16px;
+  }
+  .meta-row .cierre {
+    color: var(--magenta);
+    font-weight: 500;
+  }
+  .btn {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: #FFFFFF;
+    padding: 13px 20px;
+    border-radius: 100px;
+  }
+  .btn.gratis { background: var(--selva); }
+  .btn.pago { background: var(--magenta); }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-mute);
+    padding: 20px 20px 4px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-content">
+      <span class="chip-pill">📡 Radar Medellín · 8:00 a.m.</span>
+      <h1>Oportunidades activas de hoy</h1>
+      <p class="fecha">miércoles, 2 de diciembre de 2026</p>
+    </div>
+  </div>
+
+  <main>
+
+    <section class="categoria">
+      <div class="cat-header">
+        <div class="cat-icon ia">🤝</div>
+        <div>
+          <span class="cat-title">IA ética y para el bien en educación</span>
+          <span class="cat-count">· 4 activas hoy</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Serie Google AI Educator para docentes de educación superior</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Ciclo gratuito de sesiones semanales en vivo, con insignias de Google al completarlo, para que docentes de educación superior aprendan a usar la IA generativa de forma guiada y responsable en su enseñanza.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país (cupo limitado)</span>
+          <span>ISTE+ASCD / Google</span>
+          <span class="cierre">Cierra: próxima sesión 7 de diciembre de 2026 (ciclo recurrente)</span>
+        </div>
+        <a class="btn gratis" href="https://iste.ascd.org/google-ai-series-training-events" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Webinar del British Council: preparar a formadores de docentes para la IA</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Webinar gratuito dirigido a formadores de docentes que explica cómo preparar al profesorado para integrar la IA con pensamiento crítico y autonomía profesional, no solo como herramienta técnica.</p>
+        <div class="meta-row">
+          <span>Virtual · en inglés, sin restricción de país</span>
+          <span>British Council — TeachingEnglish</span>
+          <span class="cierre">Cierra: 9 de diciembre de 2026, 1:00 p.m. hora Reino Unido</span>
+        </div>
+        <a class="btn gratis" href="https://www.teachingenglish.org.uk/teacher-educators/webinars/preparing-teachers-use-ai-webinar" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Preparando a los docentes para un mundo saturado de IA (foro EdWeek)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Foro virtual gratuito que analiza, con base en una encuesta propia a educadores, cómo deben prepararse los programas de formación docente ante la irrupción de la inteligencia artificial.</p>
+        <div class="meta-row">
+          <span>Virtual · en inglés, sin restricción de país</span>
+          <span>Education Week (EdWeek) — K-12 Essentials Forum</span>
+          <span class="cierre">Cierra: 10 de diciembre de 2026 (foro en vivo, 2:00–4:30 p.m. ET)</span>
+        </div>
+        <a class="btn gratis" href="https://www.edweek.org/events/k-12-essentials-forum/preparing-teachers-for-an-ai-heavy-world" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Certificado en IA Aplicada para el Bien Social (PoliSync)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Programa gratuito de cuatro cursos autodirigidos, con sesiones de preguntas en vivo, para que profesionales de organizaciones sociales usen la IA generativa de forma ética en su trabajo.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>PoliSync — con ICVA Network, Caux Initiatives of Change y Globethics</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://polisync.org/ai-certificate" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+    </section>
+
+    <section class="categoria">
+      <div class="cat-header">
+        <div class="cat-icon botanica">🌿</div>
+        <div>
+          <span class="cat-title">Botánica floral y conservación</span>
+          <span class="cat-count">· 8 activas hoy</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Applied Plant Conservation Course (CPC Rare Plant Academy)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Formación profesional virtual de varios módulos dirigida a quienes trabajan o quieren trabajar en la conservación de especies silvestres de plantas amenazadas.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>Center for Plant Conservation (CPC)</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://saveplants.org/courses/" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Protocolos de Propagación para especies amenazadas (BGCI)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Módulo introductorio y gratuito sobre cómo desarrollar protocolos de propagación de bajo costo para especies vegetales amenazadas.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>Botanic Gardens Conservation International (BGCI)</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://training.bgci.org/course/info.php?id=16" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Introducción a la Conservación de Semillas (BGCI)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Módulo introductorio y gratuito pensado para jardines botánicos con poca o ninguna experiencia previa en el manejo de bancos de semillas.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>Botanic Gardens Conservation International (BGCI)</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://training.bgci.org/course/info.php?id=25" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Bioseguridad para Jardines Botánicos y Arboretos (BGCI)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Módulo breve en línea, ya disponible también en francés y en español, que enseña a gestionar el riesgo de plagas y enfermedades en colecciones vegetales vivas.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>Botanic Gardens Conservation International (BGCI)</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://training.bgci.org/course/info.php?id=45" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">IUCN Red List Training</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Curso virtual y autodirigido con la metodología oficial de la UICN para evaluar el riesgo de extinción de especies, incluida la flora amenazada.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>IUCN / ConservationTraining.org</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://www.conservationtraining.org/course/view.php?id=2654" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Global Crop Conservation Strategies (Crop Trust — Genebank Academy)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Curso autodirigido de una a dos horas sobre las estrategias globales para conservar la diversidad genética de los cultivos, con certificado al finalizar.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>Crop Trust — Genebank Academy</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://www.croptrust.org/knowledge-hub/genebank-academy/course/global-crop-conservation-strategies" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Plants and Climate Change (Royal Botanic Garden Edinburgh)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Curso gratuito y autodirigido de unas cinco horas sobre cómo el cambio climático afecta a las plantas y por qué conservarlas es clave para mitigarlo.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país (desde los 13 años)</span>
+          <span>Royal Botanic Garden Edinburgh (RBGE) — PropaGate Learning</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://www.rbge.org.uk/learn/learn-online/plants-and-climate-change-course/" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Membresía Individual de BGCI</div>
+          <span class="price-chip pago">De pago</span>
+        </div>
+        <p class="card-resumen">Membresía anual que da acceso a la formación online y a tarifas preferenciales en los congresos de la red mundial de jardines botánicos.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>Botanic Gardens Conservation International (BGCI)</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn pago" href="https://www.bgci.org/membership/" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+    </section>
+
+    <section class="categoria">
+      <div class="cat-header">
+        <div class="cat-icon clima">🌍</div>
+        <div>
+          <span class="cat-title">Cambio climático y mitigación</span>
+          <span class="cat-count">· 7 activas hoy</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">NOOC Cambio Climático y Biodiversidad (CAF)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Nanocurso corto y gratuito que resume los principales desafíos del cambio climático y sus vínculos con la pérdida de biodiversidad en la región.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>CAF — Banco de Desarrollo de América Latina y el Caribe</span>
+          <span class="cierre">Cierra: 31 de diciembre de 2026</span>
+        </div>
+        <a class="btn gratis" href="https://www.caf.com/es/capacitaciones/nooc-cambio-climatico-y-biodiversidad/" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Cambio climático y biodiversidad: oportunidades y desafíos para ALC (CAF)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Curso de nivel intermedio sobre cómo el cambio climático y la biodiversidad afectan a los sectores productivos y los ecosistemas de América Latina y el Caribe.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>CAF — Banco de Desarrollo de América Latina y el Caribe</span>
+          <span class="cierre">Cierra: 31 de diciembre de 2026</span>
+        </div>
+        <a class="btn gratis" href="https://www.caf.com/es/capacitaciones/cambio-climatico-y-biodiversidad-oportunidades-y-desafios-para-america-latina-y-el-caribe/" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">NOOC Futuro verde: la nueva era de la energía (CAF)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Nanocurso que explica la transición hacia fuentes de energía limpia y sus principales oportunidades y retos para la región.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>CAF — Banco de Desarrollo de América Latina y el Caribe</span>
+          <span class="cierre">Cierra: 31 de diciembre de 2026</span>
+        </div>
+        <a class="btn gratis" href="https://www.caf.com/en/courses/nooc-green-future-the-new-age-of-energy" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Ciudades y Cambio Climático en América Latina y el Caribe (CAF)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Formación dirigida a funcionarios de gobiernos locales sobre cómo incorporar la variable climática en la planificación territorial y el financiamiento de proyectos urbanos.</p>
+        <div class="meta-row">
+          <span>Virtual · Latinoamérica y el Caribe (personal técnico municipal)</span>
+          <span>CAF — Banco de Desarrollo de América Latina y el Caribe</span>
+          <span class="cierre">Cierra: 31 de diciembre de 2026</span>
+        </div>
+        <a class="btn gratis" href="https://www.caf.com/es/capacitaciones/ciudades-y-cambio-climatico-en-america-latina-y-el-caribe" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Mastering International Climate Negotiations (UNITAR)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Curso corto, actualizado de cara a la COP30, que explica cómo funciona el proceso de negociación climática de la ONU y cómo seguir sus conferencias internacionales.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>UNITAR / UN CC:Learn</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://event.unitar.org/product/12548" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Cities Taking Action Against Climate Change (Global Covenant of Mayors)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Curso introductorio y gratuito de la Comisión Europea que explica cómo actúan las ciudades frente al cambio climático a través de la mitigación, la adaptación y el acceso a la energía.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>Comisión Europea — EU Academy (Global Covenant of Mayors)</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://academy.europa.eu/courses/global-covenant-of-mayors-cities-taking-action-against-climate-change?lang=es" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">EU Climate Action Academy (Pacto Climático Europeo)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Plataforma de aprendizaje autoguiado con módulos sobre liderazgo juvenil, comunicación climática, ciencia ciudadana e IA aplicada al clima, abierta a cualquier persona.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>Comisión Europea — European Climate Pact</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://academy.europa.eu/courses/eu-climate-action-academy?lang=es" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+    </section>
+
+    <section class="categoria">
+      <div class="cat-header">
+        <div class="cat-icon ia">🎓</div>
+        <div>
+          <span class="cat-title">Becas y cursos de IA / educación</span>
+          <span class="cat-count">· 4 activas hoy</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Beca Gates Cambridge 2027-2028</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Beca completa de la Universidad de Cambridge para cursar maestría o doctorado en cualquier disciplina, dirigida a estudiantes sobresalientes de cualquier país del mundo.</p>
+        <div class="meta-row">
+          <span>Presencial · Cambridge, Reino Unido (abierta a cualquier país)</span>
+          <span>Gates Cambridge Trust — University of Cambridge</span>
+          <span class="cierre">Cierra: entre el 8 de diciembre de 2026 y el 6 de enero de 2027, según el programa de posgrado elegido</span>
+        </div>
+        <a class="btn gratis" href="https://www.gatescambridge.org/apply/timeline/" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Elements of AI (Universidad de Helsinki)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Curso introductorio y gratuito de la Universidad de Helsinki que enseña los fundamentos de la inteligencia artificial sin necesitar conocimientos previos de programación, con certificado de finalización.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>University of Helsinki / MinnaLearn</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://www.elementsofai.com/" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Practical Deep Learning for Coders (fast.ai)</div>
+          <span class="price-chip gratis">Gratis</span>
+        </div>
+        <p class="card-resumen">Curso gratuito y autodirigido de aprendizaje profundo práctico, dictado por el proyecto educativo sin fines de lucro fast.ai, pensado para quienes ya tienen algo de experiencia programando.</p>
+        <div class="meta-row">
+          <span>Virtual · sin restricción de país</span>
+          <span>fast.ai</span>
+          <span class="cierre">Cierre: inscripción abierta de forma continua</span>
+        </div>
+        <a class="btn gratis" href="https://course.fast.ai/" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Beca Programa Internacional de IA — verano (ITBA, Argentina)</div>
+          <span class="price-chip pago">De pago</span>
+        </div>
+        <p class="card-resumen">Descuento para estudiantes extranjeros que cursen en inglés el programa internacional de verano del Instituto Tecnológico de Buenos Aires sobre IA aplicada a la toma de decisiones.</p>
+        <div class="meta-row">
+          <span>Presencial · Buenos Aires, Argentina</span>
+          <span>ITBA — Escuela de Innovación</span>
+          <span class="cierre">Cierra: 15 de diciembre de 2026 (edición de verano)</span>
+        </div>
+        <a class="btn pago" href="https://www.argentina.gob.ar/node/475950" target="_blank" rel="noopener">Ver e inscribirse &#8594;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    index.html · reportes/2026-12-02.html · Radar Medellín
+  </footer>
+
+</div>
+</body>
+</html>
+<!-- Notas de esta ejecucion (2 de diciembre de 2026):
+Red bloqueada: WebFetch directo probado hoy contra training.bgci.org fallo con error de resolucion DNS (ENOTFOUND) -- mismo bloqueo total de egress reportado en ejecuciones anteriores, no selectivo. Toda la verificacion de hoy se hizo por WebSearch con el estandar reforzado de evidencia reciente exigido por CLAUDE.md. Por una restriccion de profundidad de subagentes en el entorno de hoy, la investigacion se hizo en un solo hilo (sin el paralelismo de 4 agentes usado ayer), cubriendo igualmente las 4 categorias de forma secuencial y exhaustiva.
+IA etica/for good en educacion (4, sin cambio): se reconfirman sin cambios las 4 tarjetas de ayer (Google/ISTE+ASCD, parte de un ciclo de 3 sesiones 30-nov/7-dic/14-dic, proxima sesion 7-dic; British Council, cierre 9-dic confirmado en pagina oficial; EdWeek, cierre 10-dic 2:00-4:30pm ET confirmado; PoliSync, 4 cursos autodirigidos, inscripcion continua). Se evaluaron y descartaron hoy: curso UNESCO/LG AI Research de etica de IA (excluido por estar alojado en Coursera, igual que la regla del CLAUDE.md para MOOCs genericos), curso AGESIC/BID "Uso de IA etica en el sector publico" via gub.uy (marcado "No Vigente" en la propia pagina), evento Google Cloud "Capacita+" (la cobertura encontrada corresponde a la edicion de diciembre de 2025, no hay edicion confirmada para diciembre de 2026), webinar DataCamp "Using Data and AI for Social Good" (fecha de diciembre 2025, no 2026). Se reconfirman descartados sin cambios los de ejecuciones previas (BID IA Presente, UNIR, Pearson, ITU AI for Good, Colfuturo/ICETEX fuera de foco, UNESCO, Globethics, AVPN, Fundacion Carolina, OEI, CSTA, AIGN, Google Faculty Fellowship, etc.).
+Botanica (8, sin cambio): se reconfirman sin cambios las 8 tarjetas de ayer -- se volvio a verificar por busqueda cada una de las 8 URLs (saveplants.org/courses, training.bgci.org id=16/25/45, conservationtraining.org id=2654, croptrust.org global-crop-conservation-strategies, rbge.org.uk plants-and-climate-change-course, bgci.org/membership) y todas siguen descritas como gratuitas/de membresia y de inscripcion continua en fuentes recientes. No se encontro ninguna oportunidad nueva verificable hoy (se busco activamente en Jardin Botanico de Bogota sin resultados de diciembre 2026). Se reconfirman descartados sin cambios los de ejecuciones previas.
+Clima (7, sin cambio en cantidad, 1 mejora de confianza): se reconfirman sin cambios las 7 tarjetas de ayer. MEJORA DE CONFIANZA: la tarjeta "Ciudades y Cambio Climatico en America Latina y el Caribe" (CAF) sube de confianza moderada a alta -- hoy se encontro un boletin oficial de la Alcaldia de Bogota que cita esa URL exacta (caf.com/es/capacitaciones/ciudades-y-cambio-climatico-en-america-latina-y-el-caribe) junto con la fecha de cierre 31-dic-2026, resolviendo la duda pendiente de ejecuciones anteriores. Se evaluo una posible tarjeta nueva, "Sostenibilidad y mercados de carbono" (CAF, MOOC gratuito con inscripcion 1-nov-2024 a 31-dic-2026 segun boletin de Bogota), pero se descarto por no poder confirmar la URL oficial exacta en caf.com (solo se hallo via pagina espejo de edx, excluida por regla de plataformas MOOC, y una pagina secundaria de bogota.gov.co sin el link directo de CAF). Se reconfirman descartados sin cambios los de ejecuciones previas (UNCTAD, UNITAR restringidos/cerrados/de pago, UNEP, BID via edX/Coursera, CEPAL "Innovar para la complejidad").
+Becas IA/educacion (4, antes 6, -2): se ELIMINAN hoy 2 tarjetas por vencimiento confirmado -- (1) Mila Quebec AI Institute, solicitudes de supervision: el propio sitio de Mila confirma el cierre el 1-dic-2026, un dia antes de esta ejecucion. (2) Beca doctoral Oxford-UBS (ref. UBS27): multiples fuentes (incluida la propia convocatoria de Oxford Computer Science) confirman cierre a las 12:00 del mediodia hora Reino Unido del 2-dic-2026; como este reporte se publica a las 8:00am hora Colombia (1:00pm hora Reino Unido), el plazo ya habia vencido al momento de publicacion. Se mantienen sin cambios Gates Cambridge (cierre escalonado 8-dic-2026/6-ene-2027), Elements of AI (continua) y fast.ai (continua). Se reconfirma ITBA Argentina (cierre 15-dic-2026) -- se verifico ademas que el link node/475950 corresponde efectivamente al Programa Internacional de IA (no al de Data Analytics, que usa una URL distinta), despejando una posible confusion de URL. Se evaluaron y descartaron hoy varias posibles tarjetas de reemplazo sin lograr la barra de verificacion exigida: Beca SER ANDI en IA (Valle de Aburra, EAFIT) -- convocatoria de 2025 ya cerrada, sin nueva fecha confirmada; Samsung Innovation Campus Colombia -- convocatoria de octubre-2026 sin fecha de cierre confirmada hoy; Google DeepMind AI Master's Scholarships via CinfonIA-Uniandes -- ciclo 2026-2/2027-1 sin deadline de postulacion confirmado para hoy; Colfuturo 2026 y varias convocatorias ICETEX (Espana, Portugal, extranjeros) -- todas con ventanas ya cerradas en 2026; Chevening, DAAD, Fulbright, Erasmus Mundus -- ningun plazo cae en diciembre de 2026 segun la busqueda. Se reconfirman descartados sin cambios los de ejecuciones previas (ELLIS PhD, Knight-Hennessy, Schwarzman Scholars, L'Oreal-UNESCO, IAPS, Fundacion Carolina C.2026, Vector/AI4Good Lab Canada, Generation Google Scholarship, becas gubernamentales Asia, OpenAI Scholars, Universidad del Rosario/Samsung, SENA, Santander Open Academy, Talento Digital Chile).
+Conteos: 4 + 8 + 7 + 4 = 23 (ayer 25 en total: IA etica sin cambio, botanica sin cambio, clima sin cambio, becas -2 por vencimiento).
+-->
