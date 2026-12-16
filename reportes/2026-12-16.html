@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar Medellín · Oportunidades activas de hoy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FFFBFE;
+    --selva:#0E5B3A; --selva-container:#B7F0CE; --selva-on-container:#00210F;
+    --magenta:#C31C6B; --magenta-container:#FFD8E6; --magenta-on-container:#3E001C;
+    --surface-container:#F6F3F8; --outline:#E4E0E8;
+    --ink:#1C1B1F; --ink-soft:#49454E; --ink-mute:#79747E;
+    --clima-container:#D6E9FF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: 'Roboto', Arial, sans-serif;
+    color: var(--ink);
+  }
+  .container { max-width: 640px; margin: 0 auto; padding: 0 16px 40px; }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--selva) 0%, #12794E 55%, var(--magenta) 130%);
+    border-radius: 0 0 32px 32px;
+    padding: 40px 24px 36px;
+    color: #fff;
+    margin-bottom: 28px;
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.14);
+  }
+  .hero::before { width: 220px; height: 220px; top: -80px; right: -60px; }
+  .hero::after { width: 160px; height: 160px; bottom: -70px; left: -50px; }
+  .hero-content { position: relative; z-index: 1; }
+  .chip-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin: 0 0 8px; }
+  .hero .fecha { font-size: 15px; font-weight: 400; opacity: 0.92; margin: 0; }
+
+  .categoria { margin: 32px 0; }
+  .categoria-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .icono {
+    width: 40px; height: 40px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .icono.ia { background: var(--magenta-container); }
+  .icono.botanica { background: var(--selva-container); }
+  .icono.clima { background: var(--clima-container); }
+  .icono.becas { background: var(--magenta-container); }
+  .categoria-titulo-wrap { display: flex; flex-direction: column; }
+  .categoria-titulo { font-size: 19px; font-weight: 700; letter-spacing: -0.2px; margin: 0; }
+  .categoria-contador { font-size: 13px; color: var(--ink-mute); font-weight: 400; }
+
+  .card {
+    background: var(--surface-container);
+    border-radius: 28px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .card-titulo { font-size: 17px; font-weight: 700; letter-spacing: -0.1px; margin: 0; flex: 1; }
+  .chip-precio { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 20px; white-space: nowrap; }
+  .chip-precio.gratis { background: var(--selva-container); color: var(--selva-on-container); }
+  .chip-precio.pago { background: var(--magenta-container); color: var(--magenta-on-container); }
+
+  .card-resumen { font-size: 15px; font-weight: 400; color: var(--ink-soft); margin: 0 0 14px; line-height: 1.4; }
+  .card-meta { font-size: 13px; color: var(--ink-mute); margin: 0 0 16px; line-height: 1.7; }
+  .card-meta .cierre { color: var(--magenta); font-weight: 500; }
+
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: 24px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .btn.gratis { background: var(--selva); }
+  .btn.pago { background: var(--magenta); }
+
+  .vacio { font-style: italic; color: var(--ink-mute); font-size: 14px; margin: 0; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--outline);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-content">
+      <span class="chip-pill">📡 Radar Medellín · 8:00 a.m.</span>
+      <h1>Oportunidades activas de hoy</h1>
+      <p class="fecha">16 de diciembre de 2026</p>
+    </div>
+  </div>
+
+  <!-- Categoría a: IA ética / IA for good -->
+  <div class="categoria">
+    <div class="categoria-header">
+      <div class="icono ia">🤖</div>
+      <div class="categoria-titulo-wrap">
+        <p class="categoria-titulo">Uso ético de la IA · IA for good</p>
+        <span class="categoria-contador">1 activa hoy</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">Inteligencia Artificial y Ciudadanía Digital: comprender, aplicar y reflexionar</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">Un curso virtual autogestionado de unas 15 horas que ayuda a comprender el funcionamiento de la IA y a reflexionar de forma crítica sobre su uso responsable en la vida cotidiana, el trabajo y la educación.</p>
+      <p class="card-meta">
+        Virtual y autogestionado · Uruguay (Latinoamérica)<br>
+        Organiza: AGESIC (Agencia de Gobierno Electrónico, Uruguay)<br>
+        Cierre: <span class="cierre">20 dic 2026</span>
+      </p>
+      <a class="btn gratis" href="https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/noticias/curso-gratuito-sobre-inteligencia-artificial-ciudadania-digital" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+  </div>
+
+  <!-- Categoría b: Botánica floral y conservación -->
+  <div class="categoria">
+    <div class="categoria-header">
+      <div class="icono botanica">🌱</div>
+      <div class="categoria-titulo-wrap">
+        <p class="categoria-titulo">Botánica floral y conservación</p>
+        <span class="categoria-contador">0 activas hoy</span>
+      </div>
+    </div>
+    <p class="vacio">Hoy no se encontraron oportunidades activas y verificables en esta categoría.</p>
+  </div>
+
+  <!-- Categoría c: Cambio climático y mitigación -->
+  <div class="categoria">
+    <div class="categoria-header">
+      <div class="icono clima">🌍</div>
+      <div class="categoria-titulo-wrap">
+        <p class="categoria-titulo">Cambio climático y mitigación</p>
+        <span class="categoria-contador">1 activa hoy</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">Cambio climático y biodiversidad: oportunidades y desafíos para ALC</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">CAF ofrece un nanocurso virtual gratuito, basado en su Reporte de Economía y Desarrollo 2023, que explica cómo la crisis climática y de biodiversidad afecta a la región y qué rutas de mitigación existen.</p>
+      <p class="card-meta">
+        Virtual · Sin restricción de país<br>
+        Organiza: CAF – Banco de Desarrollo de América Latina y el Caribe<br>
+        Cierre: <span class="cierre">31 dic 2026</span>
+      </p>
+      <a class="btn gratis" href="https://www.caf.com/es/cursos/cambio-climatico-y-biodiversidad-oportunidades-y-desafios-para-america-latina-y-el-caribe" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+  </div>
+
+  <!-- Categoría d: Becas y cursos de IA / educación -->
+  <div class="categoria">
+    <div class="categoria-header">
+      <div class="icono becas">🎓</div>
+      <div class="categoria-titulo-wrap">
+        <p class="categoria-titulo">Becas y cursos de IA / educación</p>
+        <span class="categoria-contador">2 activas hoy</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">Talento Capital Formación 10.1 · cursos de IA y marketing digital</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">La Alcaldía de Bogotá, a través de la Agencia Atenea, mantiene abiertos 500 cupos gratuitos de formación virtual en inteligencia artificial y marketing digital para mayores de edad residentes en la ciudad.</p>
+      <p class="card-meta">
+        Virtual · Residentes de Bogotá, Colombia<br>
+        Organiza: Agencia Atenea – Alcaldía de Bogotá<br>
+        Cierre: <span class="cierre">20 dic 2026</span>
+      </p>
+      <a class="btn gratis" href="https://bogota.gov.co/mi-ciudad/educacion/2026-11/convocatoria-de-talento-capital-formacion-ia-2026-en-bogota" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">AISS · Artificial Intelligence for Sustainable Societies (Erasmus Mundus)</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">Maestría conjunta Erasmus Mundus con 10 becas completas para formarse en inteligencia artificial aplicada a la sostenibilidad, cursada entre Estonia, Finlandia y Portugal.</p>
+      <p class="card-meta">
+        Presencial (Estonia, Finlandia, Portugal) · Sin restricción de país de origen<br>
+        Organiza: Tallinn University (consorcio Erasmus Mundus)<br>
+        Cierre: <span class="cierre">2 feb 2027</span>
+      </p>
+      <a class="btn gratis" href="https://www.tlu.ee/en/dt/aiss" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+  </div>
+
+  <footer>
+    Generado automáticamente · index.html
+  </footer>
+
+</div>
+
+<!-- Notas de esta ejecución (2026-12-16):
+Entorno: WebFetch directo devolvió ENOTFOUND / egress bloqueado para todos los hosts probados (gub.uy, bogota.gov.co, tlu.ee, caf.com, missouribotanicalgarden.org) en las 4 categorías, igual que en ejecuciones anteriores. Toda verificación de link se hizo con el protocolo de contingencia de CLAUDE.md: evidencia de búsqueda reciente que cita la URL exacta como vigente, priorizando el link canónico/genérico de la organización. Se investigó activamente en busca de oportunidades NUEVAS en las 4 categorías (~54 búsquedas combinadas) y ninguna candidata nueva superó la barra de verificación; se mantienen exactamente las mismas 4 tarjetas de ayer, todas re-verificadas.
+
+- Uso ético de la IA / IA for good (1 activa): AGESIC Uruguay — re-verificada por evidencia de búsqueda reciente (snippet directo de gub.uy confirmando "disponible hasta el 20 de diciembre de 2026"), mismo link canónico, sin cambios. Descartadas (nuevas): ITU AI for Good Scholars/Impact Awards (sin convocatoria 2027 confirmada), One Young World/Brandtech AI for Good Scholarship (edición 2025 vencida), BID/Ceibal "¡IA Presente!" (convocatoria de soluciones institucionales, no inscripción individual), Google.org financiamiento educación IA (financia organizaciones, no personas), MinTIC AvanzaTEC "Líder de IA Generativa" (enfoque técnico, no ética/for good, sin cierre confirmado), Samsung Innovation Campus (sin fecha de cierre confirmable), Google/Colnodo becas IA (enfoque técnico, sin fecha de cierre fija), eventos Eventbrite/Luma tipo AI for Good en Bogotá (ya pasados o sin fecha visible), UNESCO "Educar en tiempos de IA" con Microsoft (cerró 12-oct-2026), UNESCO+Coursera ética IA (excluida por regla anti-Coursera), UNESCO Montevideo curso docentes (sin fecha de cierre confirmable).
+- Botánica floral y conservación (0 activas): ninguna candidata superó la barra de verificación tras ~10 búsquedas dirigidas. Descartadas: Becas Alwyn H. Gentry/Missouri Botanical Garden (fecha "rolling" sin confirmación de ciclo 2026/2027 realmente abierto), Seed Conservation Techniques International y Botanical Garden Management 4ª ed. (fechas ya vencidas), Global Botanic Garden Fund/BGCI (deadline extendido ya vencido 30-jun-2026), beca Dairon Cárdenas López/Instituto Sinchi (documentos de 2025, sin confirmación de ronda 2026/2027), diplomados ambientales Jardín Botánico de Bogotá (sin fecha de cierre concreta, probablemente ya cerrada), UICN-Yale 2ª cohorte formación intercultural (sin convocatoria ni formulario publicado aún), "Using Spatial Data for Biodiversity" UN Biodiversity Lab (evidencia de 2022, y no es específicamente de botánica), Botanical Bridges Congress 2026 (plazos ya transcurridos), XLI Jornadas Argentinas de Botánica 2027 (portal de inscripción con evidencia contradictoria/poco confiable), Congreso Colombiano de Botánica XIII (ya ocurrió oct-2026), Jardín Botánico de Medellín (solo actividades recreativas sin inscripción formal).
+- Cambio climático y mitigación (1 activa): CAF — re-verificada por evidencia de búsqueda reciente (boletín de la Alcaldía de Bogotá y portal de convocatorias de la Universidad Veracruzana, ambos citando la misma URL canónica, cierre 31-dic-2026 sin cambios). Descartadas (nuevas): CAF "Futuro verde: la nueva era de la energía" (dos slugs distintos en inglés sin poder confirmar el canónico en español — se evita inventar el link), CAF "Ciudades y Cambio Climático" (sin fecha de cierre confirmable), Lincoln Institute adaptación climática (enfoque adaptación/ciudades, no mitigación individual), CEPAL "Innovar para la complejidad" (ciclo 2026 ya vencido), UNEP "mercados de carbono" (sin confirmación de inscripción abierta tras el lanzamiento de abril-2026), Academia BID financiamiento climático (fechas no confirmables), PNUD "jóvenes líderes climáticos"/Learning for Nature (sin fecha de cierre localizable), Youth4Climate 2026 (cerró 30-abr-2026, ciclo 2027 sin fecha), Climate Week Biodiversity Medellín (edición 2026 ya ocurrió, 2027 solo propuesta), Erasmus Mundus clima/sostenibilidad (sin cierre 2027 confirmado), Fundación Carolina energías renovables (solo residentes en España), cursos huella de carbono UNDP/Polisura/IDB (sin estado de inscripción confirmable).
+- Becas y cursos de IA / educación (2 activas): Talento Capital (Bogotá) y AISS Erasmus Mundus — ambas re-verificadas por evidencia de búsqueda reciente, sin cambios de fecha. Descartadas (nuevas): OEA+VIU becas maestrías Europa (cierre jun-2026 vencido), Korea-LAC Tech Corps/Ajou University vía BID (ciclo 2026 cerrado, ventana 2027 solo en fuente no oficial), PHIA by EDUCA EDTECH (cierre ago/sep-2026 vencido, sin página oficial), MinTIC Talento Tech/AvanzaTEC (sin convocatoria ene-2027 confirmada), ICETEX Barcelona/EAE/Broward Miami/Europea España/misión China (fechas vencidas o sin cierre verificable en fuente oficial), DAAD Helmut-Schmidt-Programme (no es de IA y cerró 31-jul-2026), Oxford-UBS doctorados en IA (cerró 2-dic-2026), Google.org/Google Career Certificates Latam (sin convocatoria 2027 ni portal individual localizado), Polisura diplomado ética de la IA (fechas no confirmadas, posible pago), Fulbright maestría 2027 (aún sin fechas publicadas), MinTIC/U. Cartagena diplomado IA servidores públicos (de 2025, restringido), MinTIC+Tecnológico de Monterrey (solo para certificados previos, no es convocatoria abierta general). Sin evidencia de reapertura de Laboratoria — se mantiene la cautela del precedente del 31-ago-2026 documentado en CLAUDE.md.
+-->
+</body>
+</html>
