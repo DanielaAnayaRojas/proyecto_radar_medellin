@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar Medellín · Oportunidades activas de hoy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FFFBFE;
+    --selva:#0E5B3A; --selva-container:#B7F0CE; --selva-on-container:#00210F;
+    --magenta:#C31C6B; --magenta-container:#FFD8E6; --magenta-on-container:#3E001C;
+    --surface-container:#F6F3F8; --outline:#E4E0E8;
+    --ink:#1C1B1F; --ink-soft:#49454E; --ink-mute:#79747E;
+    --clima-container:#D6E9FF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: 'Roboto', Arial, sans-serif;
+    color: var(--ink);
+  }
+  .container { max-width: 640px; margin: 0 auto; padding: 0 16px 40px; }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--selva) 0%, #12794E 55%, var(--magenta) 130%);
+    border-radius: 0 0 32px 32px;
+    padding: 40px 24px 36px;
+    color: #fff;
+    margin-bottom: 28px;
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.14);
+  }
+  .hero::before { width: 220px; height: 220px; top: -80px; right: -60px; }
+  .hero::after { width: 160px; height: 160px; bottom: -70px; left: -50px; }
+  .hero-content { position: relative; z-index: 1; }
+  .chip-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin: 0 0 8px; }
+  .hero .fecha { font-size: 15px; font-weight: 400; opacity: 0.92; margin: 0; }
+
+  .categoria { margin: 32px 0; }
+  .categoria-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .icono {
+    width: 40px; height: 40px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .icono.ia { background: var(--magenta-container); }
+  .icono.botanica { background: var(--selva-container); }
+  .icono.clima { background: var(--clima-container); }
+  .icono.becas { background: var(--magenta-container); }
+  .categoria-titulo-wrap { display: flex; flex-direction: column; }
+  .categoria-titulo { font-size: 19px; font-weight: 700; letter-spacing: -0.2px; margin: 0; }
+  .categoria-contador { font-size: 13px; color: var(--ink-mute); font-weight: 400; }
+
+  .card {
+    background: var(--surface-container);
+    border-radius: 28px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .card-titulo { font-size: 17px; font-weight: 700; letter-spacing: -0.1px; margin: 0; flex: 1; }
+  .chip-precio { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 20px; white-space: nowrap; }
+  .chip-precio.gratis { background: var(--selva-container); color: var(--selva-on-container); }
+  .chip-precio.pago { background: var(--magenta-container); color: var(--magenta-on-container); }
+
+  .card-resumen { font-size: 15px; font-weight: 400; color: var(--ink-soft); margin: 0 0 14px; line-height: 1.4; }
+  .card-meta { font-size: 13px; color: var(--ink-mute); margin: 0 0 16px; line-height: 1.7; }
+  .card-meta .cierre { color: var(--magenta); font-weight: 500; }
+
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: 24px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .btn.gratis { background: var(--selva); }
+  .btn.pago { background: var(--magenta); }
+
+  .vacio { font-style: italic; color: var(--ink-mute); font-size: 14px; margin: 0; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--outline);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-content">
+      <span class="chip-pill">📡 Radar Medellín · 8:00 a.m.</span>
+      <h1>Oportunidades activas de hoy</h1>
+      <p class="fecha">25 de diciembre de 2026</p>
+    </div>
+  </div>
+
+  <!-- Categoría a: IA ética / IA for good -->
+  <div class="categoria">
+    <div class="categoria-header">
+      <div class="icono ia">🤖</div>
+      <div class="categoria-titulo-wrap">
+        <p class="categoria-titulo">Uso ético de la IA · IA for good</p>
+        <span class="categoria-contador">0 activas hoy</span>
+      </div>
+    </div>
+    <p class="vacio">Hoy no se encontraron oportunidades activas y verificables en esta categoría.</p>
+  </div>
+
+  <!-- Categoría b: Botánica floral y conservación -->
+  <div class="categoria">
+    <div class="categoria-header">
+      <div class="icono botanica">🌱</div>
+      <div class="categoria-titulo-wrap">
+        <p class="categoria-titulo">Botánica floral y conservación</p>
+        <span class="categoria-contador">1 activa hoy</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">Curso de conservación aplicada de plantas (Rare Plant Academy)</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">El Center for Plant Conservation ofrece un curso virtual gratuito y autogestionado de nueve módulos sobre los fundamentos prácticos para proteger plantas silvestres amenazadas.</p>
+      <p class="card-meta">
+        Virtual y autogestionado · Sin restricción de país<br>
+        Organiza: Center for Plant Conservation (Rare Plant Academy)<br>
+        Cierre: <span class="cierre">Convocatoria permanente</span>
+      </p>
+      <a class="btn gratis" href="https://saveplants.org/courses/?p=94" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+  </div>
+
+  <!-- Categoría c: Cambio climático y mitigación -->
+  <div class="categoria">
+    <div class="categoria-header">
+      <div class="icono clima">🌍</div>
+      <div class="categoria-titulo-wrap">
+        <p class="categoria-titulo">Cambio climático y mitigación</p>
+        <span class="categoria-contador">5 activas hoy</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">Cambio climático y biodiversidad: oportunidades y desafíos para ALC</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">CAF ofrece un nanocurso virtual gratuito que recorre en módulos breves cómo el cambio climático y la pérdida de biodiversidad afectan a la región y qué rutas de acción existen para enfrentarlos.</p>
+      <p class="card-meta">
+        Virtual y autoguiado · Sin restricción de país<br>
+        Organiza: CAF – Banco de Desarrollo de América Latina y el Caribe<br>
+        Cierre: <span class="cierre">31 dic 2026</span>
+      </p>
+      <a class="btn gratis" href="https://www.caf.com/es/cursos/cambio-climatico-y-biodiversidad-oportunidades-y-desafios-para-america-latina-y-el-caribe" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">Adaptación climática, reducción del riesgo de desastres y políticas de suelo</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">El Lincoln Institute of Land Policy forma a equipos de gobiernos locales de América Latina y el Caribe para integrar la adaptación al cambio climático y la gestión del riesgo de desastres en la política de uso del suelo de sus ciudades.</p>
+      <p class="card-meta">
+        Modalidad híbrida (virtual y presencial) · Equipos de gobiernos locales de América Latina y el Caribe<br>
+        Organiza: Lincoln Institute of Land Policy<br>
+        Cierre: <span class="cierre">5 feb 2027</span>
+      </p>
+      <a class="btn gratis" href="https://www.lincolninst.edu/es/courses/adaptacion-climatica-reduccion-riesgo-desastres-politicas-suelo/" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">Las ciudades y el cambio climático</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">UNITAR y ONU-Hábitat explican en un curso virtual introductorio cómo la planificación urbana y la gestión territorial pueden integrar la mitigación y la adaptación al cambio climático.</p>
+      <p class="card-meta">
+        Virtual y autogestionado · Sin restricción de país<br>
+        Organiza: UNITAR y ONU-Hábitat<br>
+        Cierre: <span class="cierre">Convocatoria permanente</span>
+      </p>
+      <a class="btn gratis" href="https://unitar.org/courses/las-ciudades-y-el-cambio-climatico-5956" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">Juventudes por la acción climática</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">El PNUD y Eco House Global enseñan a jóvenes de Latinoamérica, en un curso virtual breve, las competencias básicas para incidir en el diseño de políticas y medidas climáticas.</p>
+      <p class="card-meta">
+        Virtual y autogestionado · Latinoamérica (sin restricción de país)<br>
+        Organiza: PNUD y Eco House Global<br>
+        Cierre: <span class="cierre">Convocatoria permanente</span>
+      </p>
+      <a class="btn gratis" href="https://www.learningfornature.org/en/courses/juventudes-por-la-accion-climatica-programa-de-formacion-para-jovenes-de-latinoamerica/" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">Plants and Climate Change course</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">El Royal Botanic Garden Edinburgh ofrece un curso virtual gratuito y autoguiado de cuatro módulos sobre cómo el cambio climático afecta a las plantas y cómo estas, a su vez, inciden en el clima.</p>
+      <p class="card-meta">
+        Virtual y autogestionado · Sin restricción de país (13 años o más)<br>
+        Organiza: Royal Botanic Garden Edinburgh (RBGE)<br>
+        Cierre: <span class="cierre">Convocatoria permanente</span>
+      </p>
+      <a class="btn gratis" href="https://rbge.org.uk/learn/online-courses/plants-and-climate-change-course" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+  </div>
+
+  <!-- Categoría d: Becas y cursos de IA / educación -->
+  <div class="categoria">
+    <div class="categoria-header">
+      <div class="icono becas">🎓</div>
+      <div class="categoria-titulo-wrap">
+        <p class="categoria-titulo">Becas y cursos de IA / educación</p>
+        <span class="categoria-contador">1 activa hoy</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <p class="card-titulo">AISS · Artificial Intelligence for Sustainable Societies (Erasmus Mundus)</p>
+        <span class="chip-precio gratis">Gratis</span>
+      </div>
+      <p class="card-resumen">Maestría conjunta Erasmus Mundus con 10 becas completas para formarse en inteligencia artificial aplicada a la sostenibilidad, cursada entre Estonia, Portugal y Finlandia.</p>
+      <p class="card-meta">
+        Presencial (Estonia, Portugal, Finlandia) · Sin restricción de país de origen<br>
+        Organiza: Tallinn University (consorcio Erasmus Mundus)<br>
+        Cierre: <span class="cierre">2 feb 2027</span>
+      </p>
+      <a class="btn gratis" href="https://www.tlu.ee/en/dt/aiss" target="_blank" rel="noopener">Ver e inscribirse →</a>
+    </div>
+  </div>
+
+  <footer>
+    Generado automáticamente · index.html
+  </footer>
+
+</div>
+
+<!-- Notas de esta ejecución (2026-12-25):
+Entorno: WebFetch directo volvió a estar bloqueado hoy (probado contra caf.com, rbge.org.uk, tlu.ee y saveplants.org → ENOTFOUND en los cuatro, confirma bloqueo general del entorno, sin cambios respecto a días previos). Toda la verificación de hoy se hizo con el protocolo de contingencia de CLAUDE.md (evidencia de búsqueda reciente que cita la URL exacta como vigente). Investigación hecha de forma directa en la sesión principal (sin sub-agentes).
+
+Categoría a) Uso ético de la IA / IA for good — 0 activas, sin cambios respecto a días anteriores. Se investigaron varias candidatas nuevas y todas se descartaron por no alcanzar la barra de verificación de link (se excluyó explícitamente cualquier resultado alojado en Coursera o edX, por instrucción del prompt): (1) UICN + Allen Institute for AI (Ai2) "Operaciones y gestión de datos en EarthRanger" — sigue sin encontrarse el enlace directo de inscripción (nota de prensa de iucn.org remite de forma genérica a IUCN Academy, dominio bloqueado para fetch); se mantiene descartada por tercer día consecutivo por la misma razón, no por falta de vigencia. (2) Microsoft + Founderz "IA responsable y Prompt Engineering" (vía Comunidad de Madrid / Fundación Princesa de Girona) — gratuito y temáticamente afín, pero las fuentes no confirman una fecha de cierre vigente ni un alcance claro para Colombia/Latinoamérica (programa orientado principalmente a España); se descarta por insuficiente evidencia de vigencia y alcance. Se re-confirmó que siguen cerradas o sin link verificable las candidatas ya descartadas en ejecuciones previas (AGESIC/gub.uy Uruguay, UNESCO "Educar en tiempos de IA", ITU AI for Good, BID "uso responsable de la IA" en edX — excluida por ser edX).
+
+Categoría b) Botánica floral y conservación — 1 activa (sin cambios): Rare Plant Academy / Center for Plant Conservation (saveplants.org/courses/?p=94), re-verificada hoy por búsqueda reciente que confirma que el "Applied Plant Conservation Course" (63 horas, 9 módulos) está completo y públicamente accesible en esa URL. Se buscó de nuevo en BGCI sin encontrar ninguna convocatoria de curso con inscripción abierta hoy y alcance verificable para el público general de Colombia/Latinoamérica.
+
+Categoría c) Cambio climático y mitigación — 5 activas, sin cambios: CAF (cierre 31-dic-2026, re-confirmado hoy por un listado oficial de Bogotá que cita la misma fecha de cierre — sigue con inscripción abierta, cierra en 6 días); Lincoln Institute (cierre 5-feb-2027, re-confirmado hoy en la página oficial del curso en español: postulación 9-dic-2026 a 5-feb-2027, 12:00 a.m. EST); UNITAR/ONU-Hábitat (convocatoria permanente, gratis, re-confirmada hoy vía el catálogo oficial event.unitar.org, precio "$0.00", self-paced/open-enrolment); PNUD/Eco House Global "Juventudes por la Acción Climática" (convocatoria permanente, re-confirmada hoy mediante el artículo oficial climatepromise.undp.org sobre el lanzamiento del curso); Royal Botanic Garden Edinburgh "Plants and Climate Change course" (convocatoria permanente, re-confirmada hoy: curso gratuito y autoguiado de ~5 horas en la plataforma PropaGate Learning de RBGE, con auto-matrícula abierta).
+
+Categoría d) Becas y cursos de IA / educación — 1 activa, sin cambios: se confirma que Colfuturo 2027 sigue sin abrir hoy (apertura proyectada 4-ene-2027, cierre 4-mar-2027, según La Nota Económica, BluRadio y la nota de MinCiencias sobre la alianza reactivada — coincide con lo reportado en ejecuciones previas); se mantiene AISS Erasmus Mundus (Tallinn University), re-verificada hoy en la página oficial: ventana de postulación 2-dic-2026 a 2-feb-2027, sigue abierta. Se evaluaron y descartaron Chevening (convocatoria 2027/2028 cerrada desde el 6-oct-2026, confirmado hoy) y DAAD (no se encontró convocatoria general Colombia 2027 con fecha límite vigente confirmada; todas las fechas puntuales encontradas ya vencieron o corresponden a 2026).
+
+Nota para la próxima ejecución: revisar si Colfuturo 2027 ya abrió (apertura proyectada 4-ene-2027); si el egress sigue bloqueado, seguir intentando fetch directo a los dominios de las fuentes habituales al inicio de cada ejecución.
+-->
+</body>
+</html>
